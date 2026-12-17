@@ -1,1 +1,1 @@
-.group:after{clear:both;content:"";display:table}.tx-storefinder{position:relative;#tx_storefinder_map{height:400px;width:100%!important}.gm-style-iw{height:100px;width:300px}.infoWindow{.right{float:right;width:40%}.left{float:left;width:60%}}}
+.group:after{content:"";display:table;clear:both}.tx-storefinder{position:relative;#tx_storefinder_map{width:100%!important;height:400px}.gm-style-iw{width:300px;height:100px}.infoWindow{.right{float:right;width:40%}.left{float:left;width:60%}}}

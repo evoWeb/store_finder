@@ -8,8 +8,8 @@
 	"version": "8.0.0",
 	"license": "GPL-2.0-or-later",
 	"engines": {
-		"node": ">=22.0.0 <23.0.0",
-		"npm": ">=10.0.0"
+		"node": ">=24.15.0 <25.0.0",
+		"npm": ">=11.0.0"
 	},
 	"type": "module",
 	"dependencies": {
@@ -28,17 +28,16 @@
 		"@rollup/plugin-terser": "^1.0.0",
 		"@rollup/plugin-typescript": "^12.3.0",
 		"@stylistic/eslint-plugin": "^5.10.0",
-		"@typescript-eslint/eslint-plugin": "^8.57.1",
-		"@typescript-eslint/parser": "^8.57.1",
-		"@typescript-eslint/typescript-estree": "^8.57.1",
+		"@typescript-eslint/eslint-plugin": "^8.76.0",
+		"@typescript-eslint/parser": "^8.76.0",
 		"autoprefixer": "^10.4.27",
-		"css-minify": "^2.1.0",
+		"cssnano": "^10.1.1",
 		"eslint": "^9.39.4",
+		"postcss": "^8.5.35",
 		"postcss-cli": "^11.0.1",
 		"rollup": "^4.59.0",
 		"stylelint": "^16.26.1",
 		"stylelint-order": "^7.0.1",
-		"terser": "^5.51.4",
 		"tslib": "^2.8.1",
 		"typescript": "^5.9.3"
 	},
@@ -46,7 +45,7 @@
 		"build": "npm run build:css && npm run build:js",
 		"lint:css": "stylelint Sources/Css/*.css",
 		"prefix:css": "postcss --use autoprefixer -m -d ../Resources/Public/Stylesheet/ Sources/Css/*.css",
-		"minify:css": "css-minify -d ../Resources/Public/Stylesheet/ -o ../Resources/Public/Stylesheet",
+		"minify:css": "postcss --use cssnano --no-map -o ../Resources/Public/Stylesheet/layout.min.css ../Resources/Public/Stylesheet/layout.css",
 		"build:css": "npm run lint:css && npm run prefix:css && npm run minify:css",
 		"update:backend:leaflet": "mkdir -p ../Resources/Public/JavaScript/leaflet && cp node_modules/leaflet/dist/leaflet-src.esm.js* ../Resources/Public/JavaScript/leaflet/ && cp node_modules/leaflet/dist/leaflet.css ../Resources/Public/JavaScript/leaflet/ && cp -r node_modules/leaflet/dist/images ../Resources/Public/JavaScript/leaflet/",
 		"lint:ts": "eslint -c eslint.config.mjs Sources/TypeScript/*.ts",
